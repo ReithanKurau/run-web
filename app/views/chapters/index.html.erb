@@ -1,0 +1,15 @@
+<h1>Índice</h1>
+
+<% if @chapters.any? %>
+
+  <% @chapters.each do |chapter| %>
+    <p>
+      <%= link_to chapter.title, chapter_path(chapter) %>
+    </p>
+  <% end %>
+
+<% else %>
+
+  <p>No hay capítulos todavía.</p>
+  <%= link_to "🏠 Portada", root_path, class: "btn" %>
+<% end %>

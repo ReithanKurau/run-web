@@ -1,9 +1,26 @@
-<h1>Rùn</h1>
+<div class="hero">
 
-<p>
-La historia de Cyan.
-</p>
+  <h1>A Rùn</h1>
 
-<p>
-Una novela de fantasía oscura.
-</p>
+  <p>Rùn es expulsado de su poblado de brujas</p>
+
+  <div class="buttons">
+    <% if Chapter.any? %>
+      <%= link_to "Comenzar lectura", chapter_path(Chapter.order(:id).first), class: "btn" %>
+    <% else %>
+      <span>No hay capítulos aún</span>
+    <% end %>
+
+    <%= link_to "Índice", chapters_path, class: "btn" %>
+  </div>
+
+  <% if session[:admin] %>
+    <%= link_to "✍️ Nuevo capítulo", new_chapter_path, class: "btn" %>
+  <% end %>
+
+  <% if session[:admin] %>
+    <%= button_to "🚪 Logout", logout_path, method: :delete, class: "btn" %>
+  <% else %>
+    <%= link_to "🔐 Admin login", login_path, class: "btn" %>
+  <% end %>
+</div>

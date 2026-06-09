@@ -1,0 +1,16 @@
+<h1>Nuevo capítulo</h1>
+
+<%= form_with model: @chapter do |f| %>
+  <p>
+    <%= f.label :title %><br>
+    <%= f.text_field :title %>
+  </p>
+
+  <p>
+    <%= f.label :content %><br>
+    <%= f.text_area :content, rows: 15 %>
+  </p>
+
+  <%= f.submit "Guardar capítulo" %>
+  <%= link_to "🏠 Portada", root_path, class: "btn" %>
+<% end %>
