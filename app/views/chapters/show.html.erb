@@ -1,48 +1,73 @@
-<h1><%= @chapter.title %></h1>
-<p><%= @chapter.content %></p>
+<div class="frame">
 
-<hr>
+  <h1 class="page-title"><%= @chapter.title %></h1>
 
-<h2>Comentarios</h2>
+  <div class="chapter-box">
+    <%= simple_format(@chapter.content) %>
+  </div>
 
-<%= form_with model: [@chapter, Comment.new], local: true do |f| %>
-  <%= f.text_area :content, placeholder: "Escribe un comentario..." %><br>
-  <%= f.submit "Enviar" %>
-<% end %>
 
-<% @chapter.comments.each do |comment| %>
-  <div class="comment">
-    <p><%= comment.content %></p>
+  <h2 class="section-title">Comentarios</h2>
+
+  <div class="comment-box">
+
+    <%= form_with model: [@chapter, Comment.new], local: true do |f| %>
+
+      <div class="form-group">
+        <%= f.text_area :content, placeholder: "Escribe un comentario..." %>
+      </div>
+
+      <%= f.submit "Enviar", class: "btn" %>
+
+    <% end %>
+
+    <% @chapter.comments.each do |comment| %>
+      <div class="comment">
+        <p><%= comment.content %></p>
+
+        <% if session[:admin] %>
+          <%= button_to "🗑️ Borrar",
+              chapter_comment_path(@chapter, comment),
+              method: :delete,
+              data: { confirm: "¿Seguro?" },
+              class: "btn" %>
+        <% end %>
+      </div>
+    <% end %>
+
+  </div>
+
+  <hr>
+
+  <div class="nav">
+
+    <% ordered = Chapter.order(:created_at) %>
+    <% index = ordered.index(@chapter) %>
+
+    <% prev_chapter = ordered[index - 1] if index && index > 0 %>
+    <% next_chapter = ordered[index + 1] if index && index < ordered.length - 1 %>
+
+    <div class="nav-links">
+      <% if prev_chapter %>
+        <%= link_to "← Anterior", chapter_path(prev_chapter), class: "btn" %>
+      <% end %>
+
+      <% if next_chapter %>
+        <%= link_to "Siguiente →", chapter_path(next_chapter), class: "btn" %>
+      <% end %>
+    </div>
 
     <% if session[:admin] %>
-      <%= button_to "🗑️ Borrar",
-          chapter_comment_path(@chapter, comment),
-          method: :delete,
-          data: { confirm: "¿Seguro?" } %>
+      <div class="nav-admin">
+        <%= link_to "✏️ Editar", edit_chapter_path(@chapter), class: "btn" %>
+      </div>
     <% end %>
+
   </div>
-<% end %>
-<hr>
 
-<div class="nav">
-  <% ordered = Chapter.order(:created_at) %>
-  <% index = ordered.index(@chapter) %>
+  <div class="form-actions">
+    <%= link_to "🏠 Portada", root_path, class: "btn" %>
+    <%= link_to "📚 Índice", chapters_path, class: "btn" %>
+  </div>
 
-  <% prev_chapter = ordered[index - 1] if index && index > 0 %>
-  <% next_chapter = ordered[index + 1] if index %>
-
-  <% if prev_chapter %>
-    <%= link_to "← Anterior", chapter_path(prev_chapter) %>
-  <% end %>
-
-  <% if next_chapter %>
-    <%= link_to "Siguiente →", chapter_path(next_chapter) %>
-  <% end %>
-
-  <% if session[:admin] %>
-  <%= link_to "✏️ Editar", edit_chapter_path(@chapter), class: "btn" %>
-<% end %>
 </div>
-
-<%= link_to "🏠 Portada", root_path, class: "btn" %>
-<%= link_to "📚 Índice", chapters_path, class: "btn" %>

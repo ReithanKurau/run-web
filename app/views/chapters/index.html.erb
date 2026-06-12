@@ -1,15 +1,27 @@
-<h1>Índice</h1>
+<body>
+  <div class="frame">
 
-<% if @chapters.any? %>
+    <h1 class="page-title">Índice</h1>
 
-  <% @chapters.each do |chapter| %>
-    <p>
-      <%= link_to chapter.title, chapter_path(chapter) %>
-    </p>
-  <% end %>
+    <% if @chapters.any? %>
 
-<% else %>
+      <div class="chapter-list">
+        <% @chapters.each do |chapter| %>
+          <p class="chapter-item">
+            <%= link_to chapter.title, chapter_path(chapter), class: "btn" %>
+          </p>
+        <% end %>
+      </div>
 
-  <p>No hay capítulos todavía.</p>
-  <%= link_to "🏠 Portada", root_path, class: "btn" %>
-<% end %>
+    <% else %>
+
+      <p>No hay capítulos todavía.</p>
+
+    <% end %>
+
+    <div class="form-actions">
+      <%= link_to "🏠 Portada", root_path, class: "btn" %>
+    </div>
+
+  </div>
+</body>
